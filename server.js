@@ -20,7 +20,12 @@ app.use('/api/flights',  require('./routes/flights'));
 app.use('/api/bookings', require('./routes/bookings'));
 
 app.get('/api/health', (_, res) => res.json({ status: 'OK', app: 'SkyBook API ✈', version: '2.0' }));
-
+app.get('/api/flights', (req, res) => {
+  res.json({ message: 'Flights API working' });
+});
+app.get('/', (req, res) => {
+  res.send('Server is running!');
+});
 // Global error handler
 app.use((err, req, res, next) => {
   console.error(err.stack);
